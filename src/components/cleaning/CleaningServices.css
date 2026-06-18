@@ -1,0 +1,416 @@
+/* ─── Design tokens ────────────────────────────────── */
+:root {
+  --gold: #B8960C;
+  --gold-light: #F5E8A3;
+  --gold-dark: #7A6200;
+  --gold-mid: #D4AF37;
+  --charcoal: #2C2C2A;
+  --soft-gray: #F1EFE8;
+  --card-radius: 16px;
+  --card-border: 0.5px solid #e0ddd6;
+  --card-border-featured: 2px solid var(--gold-mid);
+  --card-border-selected: 2px solid #2563EB;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Page layout ──────────────────────────────────── */
+.cs-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--charcoal);
+}
+
+/* ─── Header ───────────────────────────────────────── */
+.cs-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.cs-header h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: -0.3px;
+  margin-bottom: 0.75rem;
+}
+.cs-header p {
+  font-size: 1rem;
+  color: #6b6b63;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.cs-gold-line {
+  width: 48px;
+  height: 2px;
+  background: var(--gold-mid);
+  margin: 1rem auto 0;
+  border-radius: 1px;
+}
+
+/* ─── Section heading ──────────────────────────────── */
+.cs-section-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cs-section-title svg {
+  color: var(--gold-mid);
+  flex-shrink: 0;
+}
+
+/* ─── Plans grid ───────────────────────────────────── */
+.cs-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ─── Plan card ────────────────────────────────────── */
+.cs-plan-card {
+  background: #fff;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.cs-plan-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+}
+.cs-plan-card.featured {
+  border: var(--card-border-featured);
+}
+.cs-plan-card.selected {
+  border: var(--card-border-selected);
+}
+
+/* Card image */
+.cs-card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cs-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.cs-plan-card:hover .cs-card-image {
+  transform: scale(1.04);
+}
+.cs-badge--overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+/* Card body */
+.cs-card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Badge */
+.cs-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+.cs-badge--gold {
+  background: var(--gold-light);
+  color: var(--gold-dark);
+}
+.cs-badge--info {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Icon */
+.cs-plan-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--soft-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: var(--gold-mid);
+  font-size: 20px;
+}
+
+.cs-plan-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.cs-plan-desc {
+  font-size: 0.825rem;
+  color: #6b6b63;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+.cs-includes-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9a9a90;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cs-plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cs-plan-list li {
+  font-size: 0.825rem;
+  color: #4a4a44;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cs-plan-list li svg {
+  color: var(--gold-mid);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Plan buttons */
+.cs-plan-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 0.5px solid #c8c5bc;
+  background: transparent;
+  color: var(--charcoal);
+}
+.cs-plan-btn:hover {
+  background: var(--soft-gray);
+}
+.cs-plan-btn--gold {
+  background: var(--gold-mid);
+  border-color: var(--gold-mid);
+  color: #fff;
+}
+.cs-plan-btn--gold:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ─── Comparison table ─────────────────────────────── */
+.cs-compare-wrapper {
+  overflow-x: auto;
+  margin-bottom: 2.5rem;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+}
+.cs-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.825rem;
+}
+.cs-compare-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 500;
+  color: #6b6b63;
+  font-size: 0.75rem;
+  border-bottom: 0.5px solid #e0ddd6;
+  background: var(--soft-gray);
+}
+.cs-compare-table td {
+  padding: 11px 14px;
+  border-bottom: 0.5px solid #e0ddd6;
+  color: #4a4a44;
+}
+.cs-compare-table tr:last-child td {
+  border-bottom: none;
+}
+.cs-compare-table td:first-child {
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.cs-freq-pill {
+  display: inline-block;
+  background: var(--gold-light);
+  color: var(--gold-dark);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.cs-check { color: var(--gold-mid); }
+.cs-dash  { color: #c0bdb5; }
+
+/* ─── Booking form ─────────────────────────────────── */
+.cs-booking-card {
+  background: #f8f7f4;
+  border-radius: var(--card-radius);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  border: var(--card-border);
+}
+.cs-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.cs-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs-form-group.full { grid-column: 1 / -1; }
+.cs-form-group label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b6b63;
+  letter-spacing: 0.3px;
+}
+.cs-form-group select,
+.cs-form-group input,
+.cs-form-group textarea {
+  font-size: 0.875rem;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 0.5px solid #c8c5bc;
+  background: #fff;
+  color: var(--charcoal);
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+.cs-form-group select:focus,
+.cs-form-group input:focus,
+.cs-form-group textarea:focus {
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
+}
+.cs-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.cs-submit-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  border: none;
+  background: var(--gold-mid);
+  color: #fff;
+  transition: background 0.15s;
+}
+.cs-submit-btn:hover { background: var(--gold); }
+.cs-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── Confirmation card ────────────────────────────── */
+.cs-confirm-card {
+  background: #fff;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.cs-confirm-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 28px;
+  color: var(--gold-dark);
+}
+.cs-confirm-card h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.cs-confirm-card p {
+  font-size: 0.875rem;
+  color: #6b6b63;
+  line-height: 1.6;
+  max-width: 380px;
+  margin: 0 auto 1.5rem;
+}
+.cs-confirm-details {
+  background: var(--soft-gray);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto 1.5rem;
+}
+.cs-confirm-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.825rem;
+}
+.cs-confirm-row span:first-child { color: #6b6b63; }
+.cs-confirm-row span:last-child  { font-weight: 500; color: var(--charcoal); }
+.cs-new-booking-btn {
+  background: transparent;
+  border: 0.5px solid #c8c5bc;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--charcoal);
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.cs-new-booking-btn:hover { background: var(--soft-gray); }
+
+/* ─── Responsive ───────────────────────────────────── */
+@media (max-width: 560px) {
+  .cs-plans-grid   { grid-template-columns: 1fr; }
+  .cs-form-grid    { grid-template-columns: 1fr; }
+  .cs-header h1    { font-size: 1.5rem; }
+}

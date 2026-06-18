@@ -1,0 +1,5 @@
+FirstName,LastName,Email,Phone,UnitNumber,BuildingCode,LeaseStart,LeaseEnd
+James,Harrison,james.harrison@email.com,212-555-0101,101,THE-GRAND,2024-01-01,
+Sofia,Martinez,sofia.martinez@email.com,212-555-0102,202,THE-GRAND,2024-02-01,2025-02-01
+Ethan,Brooks,ethan.brooks@email.com,212-555-0103,303,THE-GRAND,2024-03-01,
+Olivia,Chen,olivia.chen@email.com,212-555-0104,PH1,THE-GRAND,2023-06-01,
